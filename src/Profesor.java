@@ -1,23 +1,26 @@
-public class Profesor  extends Persona{
-    private Double suelo;
+public class Profesor extends Persona {
+    private double sueldo;
 
     public Profesor(String nombre, String dni, int edad) {
-        super(nombre,dni,edad);
+        super(nombre, dni, edad);
+        this.sueldo = 0;
     }
 
-    public Double getSuelo() {
-        return suelo;
+    public void asignarSueldo(double sueldo) {
+        this.sueldo = sueldo;
     }
 
-    public void setSuelo(Double suelo) {
-        this.suelo = suelo;
+    public double getSueldo() {
+        return sueldo;
     }
 
     @Override
     public String toString() {
-        return "Profesor{" +
-                super.toString()+", "+
-                "suelo=" + suelo +
-                '}';
+        String baseInfo = super.toString();
+        if (sueldo > 0) {
+            return baseInfo + " | Sueldo: $" + sueldo;
+        } else {
+            return baseInfo + " | Sueldo: No asignado";
+        }
     }
 }
